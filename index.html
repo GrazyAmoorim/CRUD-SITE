@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meu Catálogo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Meu Catálogo</h1>
+    <p>Filmes, séries e livros: o que você viu, está vendo ou quer ver.</p>
+  </header>
+
+  <main class="layout">
+    <section class="painel" aria-labelledby="titulo-form">
+      <h2 id="titulo-form">Novo título</h2>
+      <form id="form">
+        <label for="titulo">Título</label>
+        <input id="titulo" required maxlength="150">
+
+        <label for="tipo">Tipo</label>
+        <select id="tipo">
+          <option value="filme">Filme</option>
+          <option value="serie">Série</option>
+          <option value="livro">Livro</option>
+        </select>
+
+        <label for="status">Status</label>
+        <select id="status">
+          <option value="quero">Quero ver/ler</option>
+          <option value="em_andamento">Lendo/assistindo</option>
+          <option value="concluido">Concluído</option>
+        </select>
+
+        <div id="campo-nota" hidden>
+          <label for="nota">Nota</label>
+          <select id="nota">
+            <option value="">Sem nota</option>
+            <option value="5">5 – Incrível</option>
+            <option value="4">4 – Muito bom</option>
+            <option value="3">3 – Bom</option>
+            <option value="2">2 – Fraco</option>
+            <option value="1">1 – Ruim</option>
+          </select>
+        </div>
+
+        <label for="comentario">Comentário (opcional)</label>
+        <textarea id="comentario" rows="3" maxlength="500"></textarea>
+
+        <div class="acoes">
+          <button type="submit" id="salvar">Adicionar</button>
+          <button type="button" id="cancelar" class="sec" hidden>Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <section aria-labelledby="titulo-lista">
+      <div class="barra">
+        <h2 id="titulo-lista">Sua lista <span id="contagem"></span></h2>
+        <label class="visually-hidden" for="filtro">Filtrar por status</label>
+        <select id="filtro">
+          <option value="todos">Todos</option>
+          <option value="quero">Quero ver/ler</option>
+          <option value="em_andamento">Lendo/assistindo</option>
+          <option value="concluido">Concluídos</option>
+        </select>
+      </div>
+      <p id="aviso" role="alert" hidden></p>
+      <div id="lista" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
